@@ -1,7 +1,7 @@
 # Read Me First
 The following was discovered as part of building this project:
 
-* The original package name 'com.my.pharmacy-back' is invalid and this project uses 'com.my.mycafe_back' instead.
+* The original package name 'com.my.mycafe-back' is invalid and this project uses 'com.my.mycafe_back' instead.
 
 # Getting Started
 

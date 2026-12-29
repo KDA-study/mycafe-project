@@ -2,7 +2,7 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Pharmacy Recommendation System</title>
+    <title>Cafe Recommendation System</title>
     <style>
         body {
             width: 900px;
@@ -28,13 +28,13 @@
     </style>
 </head>
 <body>
-    <h2>Pharmacy Recommendation Results</h2>
+    <h2>Cafe Recommendation Results</h2>
 
     <table>
         <tr>
-            <th>약국명</th>
+            <th>카페명</th>
             <th>전화번호</th>
-            <th>약국 주소</th>
+            <th>카페 주소</th>
             <th>거리</th>
             <th>길안내</th>
             <th>로드뷰</th>
@@ -45,7 +45,7 @@
         </tr>
         <!-- 결과 있을 때 -->
         <tr th:each="out : ${outputList}">
-            <td th:text="${out.placeName}">약국명</td>
+            <td th:text="${out.placeName}">카페명</td>
             <td th:text="${out.phone}">전화번호</td>
             <td th:text="${out.addressName}">주소</td>
             <td th:text="${out.distance}">거리</td>
