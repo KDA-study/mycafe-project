@@ -1,17 +1,19 @@
 import CafeCard from "@/components/CafeCard"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { sampleCafes } from "@/data/sampleData"
+// import { sampleCafes } from "@/data/sampleData"
 import type { Cafe } from "@/types/cafe"
 import { Search } from "lucide-react"
 import { useState } from "react"
+import { fetchCafes } from "@/api/cafe-api"
 
 function Home(){
     const [address, setAddress] = useState('')
     const [cafes, setCafes] = useState<Cafe[]>([])
 
-    const handleSearch = () => {
-        setCafes(sampleCafes)
+    const handleSearch = async () => {
+      const result = await fetchCafes(address)
+      setCafes(result)
     }
 
     function handleAddressClick(){
@@ -34,7 +36,7 @@ function Home(){
             onClick={handleAddressClick}
             placeholder="클릭해서 주소를 검색하세요."
             readOnly />
-          <Button onClick={handleSearch}>
+          <Button onClick={handleSearch} disabled={address === ''}>
             <Search />
             검색
           </Button>
@@ -54,3 +56,4 @@ function Home(){
       </div>        
     )
 }
+export default Home

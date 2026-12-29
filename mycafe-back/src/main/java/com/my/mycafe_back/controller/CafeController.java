@@ -52,8 +52,8 @@ public class CafeController {
         KakaoApiResponseDto result = kakaoCategorySearchService
                 .resultCategorySearch(latitude, longitude, radius);
         // 출력
-        for(DocumentDto pharmacy : result.getDocumentList()){
-            log.info("약국명 : {}, 거리 : {}, 전화번호 : {}", pharmacy.getPlaceName(), pharmacy.getDistance(), pharmacy.getPhone());
+        for(DocumentDto cafe : result.getDocumentList()){
+            log.info("카페명 : {}, 거리 : {}, 전화번호 : {}", cafe.getPlaceName(), cafe.getDistance(), cafe.getPhone());
         }
         // 얻어온 전체 리스트 저장
         if(!result.getDocumentList().isEmpty()){
